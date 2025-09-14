@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Test</title>
+    <style>
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px;
+        }
+        .test-card {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        .test-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Image Test - Local Images</h1>
+    <div class="test-grid">
+        <div class="test-card">
+            <h3>Image 1</h3>
+            <img src="img/1.jpg" alt="Image 1" onerror="this.style.backgroundColor='red'; this.alt='FAILED: img/1.jpg';">
+        </div>
+        <div class="test-card">
+            <h3>Image 2</h3>
+            <img src="img/2.jpg" alt="Image 2" onerror="this.style.backgroundColor='red'; this.alt='FAILED: img/2.jpg';">
+        </div>
+        <div class="test-card">
+            <h3>Image 3</h3>
+            <img src="img/3.jpg" alt="Image 3" onerror="this.style.backgroundColor='red'; this.alt='FAILED: img/3.jpg';">
+        </div>
+        <div class="test-card">
+            <h3>Image 4</h3>
+            <img src="img/4.jpg" alt="Image 4" onerror="this.style.backgroundColor='red'; this.alt='FAILED: img/4.jpg';">
+        </div>
+        <div class="test-card">
+            <h3>Image 5</h3>
+            <img src="img/5.jpg" alt="Image 5" onerror="this.style.backgroundColor='red'; this.alt='FAILED: img/5.jpg';">
+        </div>
+        <div class="test-card">
+            <h3>Image 6</h3>
+            <img src="img/6.jpg" alt="Image 6" onerror="this.style.backgroundColor='red'; this.alt='FAILED: img/6.jpg';">
+        </div>
+        <div class="test-card">
+            <h3>Favicon</h3>
+            <img src="img/favicon.png" alt="Favicon" onerror="this.style.backgroundColor='red'; this.alt='FAILED: img/favicon.png';">
+        </div>
+        <div class="test-card">
+            <h3>Loader SVG</h3>
+            <img src="img/loader.svg" alt="Loader" onerror="this.style.backgroundColor='red'; this.alt='FAILED: img/loader.svg';">
+        </div>
+    </div>
+    
+    <script>
+        // Test image loading
+        console.log('Testing image paths...');
+        const images = document.querySelectorAll('img');
+        images.forEach((img, index) => {
+            img.onload = () => console.log(`✓ Image ${index + 1} loaded successfully: ${img.src}`);
+            img.onerror = () => console.error(`✗ Image ${index + 1} failed to load: ${img.src}`);
+        });
+    </script>
+</body>
+</html>
